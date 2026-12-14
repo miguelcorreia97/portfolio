@@ -743,7 +743,8 @@
       <div class="cabeca-trabalhos"><h2 class="pilula">O meu trabalho</h2></div>
       <div class="filtros" role="group" aria-label="Filtrar trabalhos por tema">
         <span class="filtro-marcador" aria-hidden="true"></span>
-        <button type="button" class="filtro ativo" data-filtro="futebol" aria-pressed="true">Futebol</button>
+        <button type="button" class="filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-filtro="futebol" aria-pressed="false">Futebol</button>
         <button type="button" class="filtro" data-filtro="institucional" aria-pressed="false">Institucional</button>
         <button type="button" class="filtro" data-filtro="branding" aria-pressed="false">Branding</button>
       </div>
@@ -1261,7 +1262,8 @@
   document.fonts.ready.then(posicionarMarcador);
   posicionarMarcador();
   // ao abrir a página mostra logo o tema ativo, sem animação
-  pecas.forEach(p => p.classList.toggle('escondida', !p.dataset.tema.split(' ').includes(document.querySelector('.filtro.ativo').dataset.filtro)));
+  const temaInicial = document.querySelector('.filtro.ativo').dataset.filtro;
+  pecas.forEach(p => p.classList.toggle('escondida', temaInicial !== 'todos' && !p.dataset.tema.split(' ').includes(temaInicial)));
   atualizarBlocos();
 
   // ===== Formas do fundo reagem ao rato (efeito de profundidade) =====

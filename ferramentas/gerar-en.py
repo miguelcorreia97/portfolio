@@ -180,7 +180,7 @@ for a, b in sorted(T, key=lambda x: -len(x[0])):   # frases longas primeiro, par
 
 # palavras curtas: só em nós de texto / figcaption / botões
 CURTAS = [("Portefólio", "Portfolio"), ("Experiência", "Experience"), ("Contacto", "Contact"), ("Designer gráfico", "Graphic designer"),
-          ("Desporto", "Sport"), ("Formação", "Education"), ("Ferramentas", "Tools"), ("Futebol", "Football"), ("Institucional", "Institutional"),
+          ("Desporto", "Sport"), ("Formação", "Education"), ("Ferramentas", "Tools"), ("Futebol", "Football"), ("Todos", "All"), ("Institucional", "Institutional"),
           ("Sobre mim", "About me"), ("Golo", "Goal"), ("Futebol · Branding", "Football · Branding"), ("Futebol · Vídeo", "Football · Video"),
           ("CIC · Vídeo", "CIC · Video"), ("Vídeos", "Videos"), ("Vídeo", "Video"),
           ("Identidade", "Identity"), ("Publicações de jogo", "Matchday posts"), ("Identidade e Instagram", "Identity and Instagram")]
