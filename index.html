@@ -531,6 +531,8 @@
   .ampliar-caixa.com-video { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); width: min(1240px, 100%); }
   .ampliar-caixa.com-video .ampliar-imagem { aspect-ratio: 16 / 9; height: auto; width: 100%; max-height: none; }
   .ampliar-imagem video { width: 100%; height: 100%; display: block; background: #000; }
+  .peca.video.vertical video { object-fit: contain; background: transparent; }
+  .peca.video.vertical .fundo-desfocado { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(22px) brightness(.45); }
   @media (max-width: 800px) {
     .ampliar-caixa.com-video { grid-template-columns: 1fr; }
     .ampliar-caixa.com-video .ampliar-imagem { height: auto; width: 100%; }
@@ -801,7 +803,7 @@
               <span class="bloco-tipo">Marketing · 2026–presente</span>
               <h3>Católica Porto Investment Club</h3>
             </div>
-            <p>Manual de identidade, vídeos de abertura e capas de destaques para o clube de investimento da Católica Porto.</p>
+            <p>Manual de identidade, capas de destaques e vídeos de abertura e fecho para o clube de investimento da Católica Porto.</p>
           </header>
           <div class="bloco-destaque">
             <figure class="peca larga galeria" tabindex="0" role="button" aria-label="Ver projeto: Identidade visual do CIC"
@@ -811,6 +813,29 @@
             data-galeria="images/cic/identidade-01.jpg,images/cic/identidade-02.jpg,images/cic/identidade-03.jpg,images/cic/identidade-04.jpg,images/cic/identidade-05.jpg,images/cic/identidade-06.jpg">
             <img src="images/cic/identidade-01.jpg" alt="Capa do manual de identidade visual do CIC" loading="lazy" width="1920" height="1080"><figcaption>CIC · Branding</figcaption><span class="contagem" aria-hidden="true">6 imagens</span><span class="ver" aria-hidden="true">+</span>
           </figure>
+            <figure class="peca larga" tabindex="0" role="button" aria-label="Ampliar: Destaques do Instagram"
+            data-tema="institucional"
+            data-titulo="Destaques do Instagram"
+            data-descricao="Doze capas para os destaques do Instagram do CIC, com ícones dourados para eventos, recrutamento, podcast, workshops, departamentos e cada época do clube.">
+            <img src="images/cic/destaques-instagram.jpg" alt="Capas dos destaques do Instagram do CIC" loading="lazy" width="1920" height="1357"><figcaption>CIC · Instagram</figcaption><span class="ver" aria-hidden="true">+</span>
+          </figure>
+          </div>
+          <p class="bloco-rotulo">Vídeos</p>
+          <div class="bloco-destaque">
+            <figure class="peca video" tabindex="0" role="button" aria-label="Ver vídeo: Intro CIC Talks"
+            data-tema="institucional"
+            data-titulo="Intro CIC Talks"
+            data-descricao="Animação de abertura do CIC Talks, o podcast do Católica Porto Investment Club: uma onda sonora em dourado abre o emblema circular com o microfone."
+            data-video="videos/cic-talks.mp4">
+            <video src="videos/cic-talks.mp4" poster="videos/cic-talks.jpg" muted loop playsinline preload="none" aria-label="Vídeo de abertura do podcast CIC Talks"></video><figcaption>CIC · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </figure>
+            <figure class="peca video" tabindex="0" role="button" aria-label="Ver vídeo: Outro CIC Talks"
+            data-tema="institucional"
+            data-titulo="Outro CIC Talks"
+            data-descricao="Fecho dos episódios do CIC Talks: o emblema volta a aparecer e desfaz-se numa onda sonora, a fazer par com a abertura."
+            data-video="videos/cic-talks-outro.mp4">
+            <video src="videos/cic-talks-outro.mp4" poster="videos/cic-talks-outro.jpg" muted loop playsinline preload="none" aria-label="Vídeo de fecho do podcast CIC Talks"></video><figcaption>CIC · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </figure>
             <figure class="peca video" tabindex="0" role="button" aria-label="Ver vídeo: Intro CIC"
             data-tema="institucional"
             data-titulo="Intro CIC"
@@ -818,18 +843,13 @@
             data-video="videos/cic-intro.mp4">
             <video src="videos/cic-intro.mp4" poster="videos/cic-intro.jpg" muted loop playsinline preload="none" aria-label="Vídeo de abertura do CIC"></video><figcaption>CIC · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </figure>
-            <figure class="peca video " tabindex="0" role="button" aria-label="Ver vídeo: Intro CIC Talks"
+            <figure class="peca video vertical" tabindex="0" role="button" aria-label="Ver vídeo: Intro Make It Make Cents"
             data-tema="institucional"
-            data-titulo="Intro CIC Talks"
-            data-descricao="Animação de abertura do CIC Talks, o podcast do Católica Porto Investment Club: uma linha de gráfico em dourado dá lugar ao logótipo com o microfone."
-            data-video="videos/cic-talks.mp4">
-            <video src="videos/cic-talks.mp4" poster="videos/cic-talks.jpg" muted loop playsinline preload="none" aria-label="Vídeo de abertura do podcast CIC Talks"></video><figcaption>CIC · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-          </figure>
-            <figure class="peca larga" tabindex="0" role="button" aria-label="Ampliar: Destaques do Instagram"
-            data-tema="institucional"
-            data-titulo="Destaques do Instagram"
-            data-descricao="Doze capas para os destaques do Instagram do CIC, com ícones dourados para eventos, recrutamento, podcast, workshops, departamentos e cada época do clube.">
-            <img src="images/cic/destaques-instagram.jpg" alt="Capas dos destaques do Instagram do CIC" loading="lazy" width="1920" height="1357"><figcaption>CIC · Instagram</figcaption><span class="ver" aria-hidden="true">+</span>
+            data-titulo="Intro Make It Make Cents"
+            data-descricao="Abertura em formato vertical da série de educação financeira «Make It Make Cents»: uma moeda dourada roda e apresenta o episódio 2, «What is dividend yield?»."
+            data-proporcao="9 / 16"
+            data-video="videos/cic-make-it-make-cents.mp4">
+            <img class="fundo-desfocado" src="videos/cic-make-it-make-cents.jpg" alt="" aria-hidden="true" loading="lazy"><video src="videos/cic-make-it-make-cents.mp4" poster="videos/cic-make-it-make-cents.jpg" muted loop playsinline preload="none" aria-label="Vídeo vertical de abertura da série Make It Make Cents"></video><figcaption>CIC · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </figure>
           </div>
         </article>
@@ -987,7 +1007,7 @@
     const peca = pecas[i];
     const img = peca.querySelector('img');
     const ehVideo = !!peca.dataset.video;
-    caixa.querySelector('.ampliar-caixa').classList.toggle('com-video', ehVideo || peca.classList.contains('larga'));
+    caixa.querySelector('.ampliar-caixa').classList.toggle('com-video', (ehVideo && !peca.dataset.proporcao) || peca.classList.contains('larga'));
     const fotos = peca.dataset.galeria ? peca.dataset.galeria.split(',') : null;
     const mini = zonaTexto.querySelector('.miniaturas');
     mini.hidden = !fotos; mini.innerHTML = '';
@@ -1182,7 +1202,7 @@
     const v = peca.querySelector('video');
     if (semMovimento || !matchMedia('(hover: hover)').matches) return;
     peca.addEventListener('mouseenter', () => { v.preload = 'auto'; v.play().then(() => peca.classList.add('a-tocar')).catch(() => {}); });
-    peca.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; peca.classList.remove('a-tocar'); });
+    peca.addEventListener('mouseleave', () => { v.pause(); v.load(); peca.classList.remove('a-tocar'); }); // load() volta a mostrar a capa
   });
 </script>
 </body>

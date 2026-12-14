@@ -69,8 +69,8 @@ T = [
   "A visual system for the club's social media, from the brand manual to every matchday post."),
  ("Publicações para o Instagram", "Instagram posts"),
  ("Marketing · 2026–presente", "Marketing · 2026–present"),
- ("Manual de identidade, vídeos de abertura e capas de destaques para o clube de investimento da Católica Porto.",
-  "Brand manual, intro videos and highlight covers for Católica Porto's investment club."),
+ ("Manual de identidade, capas de destaques e vídeos de abertura e fecho para o clube de investimento da Católica Porto.",
+  "Brand manual, highlight covers, and intro and outro videos for Católica Porto's investment club."),
  ("Design gráfico · 2025–presente", "Graphic design · 2025–present"),
  ("Cartazes e publicações para cursos de inteligência artificial, saúde digital e formação técnica, incluindo parcerias com as associações de estudantes da FEUP e do ISEP.",
   "Posters and posts for courses on artificial intelligence, digital health and technical training, including partnerships with the FEUP and ISEP student associations."),
@@ -95,6 +95,8 @@ T = [
  ("Ver vídeo: ", "Watch video: "),
  ("Vídeo de abertura com o emblema do Salgueiros", "Intro video with the Salgueiros crest"),
  ("Vídeo de abertura do podcast CIC Talks", "Intro video for the CIC Talks podcast"),
+ ("Vídeo de fecho do podcast CIC Talks", "Outro video for the CIC Talks podcast"),
+ ("Vídeo vertical de abertura da série Make It Make Cents", "Vertical intro video for the Make It Make Cents series"),
  ("Vídeo de abertura do CIC", "CIC intro video"),
  ("Identidade visual do Salgueiros", "Salgueiros visual identity"),
  ("Identidade visual do CIC", "CIC visual identity"),
@@ -129,8 +131,12 @@ T = [
   "Brand and communication manual for the Católica Porto Investment Club, made for the marketing team: logo, colours, typography and usage rules. Here are 6 of the 15 slides."),
  ("Animação de abertura com o emblema do CIC em dourado, que termina na assinatura «Your future. Your choice».",
   "Intro animation with the CIC crest in gold, ending on the tagline «Your future. Your choice»."),
- ("Animação de abertura do CIC Talks, o podcast do Católica Porto Investment Club: uma linha de gráfico em dourado dá lugar ao logótipo com o microfone.",
-  "Intro animation for CIC Talks, the Católica Porto Investment Club podcast: a gold chart line turns into the logo with the microphone."),
+ ("Animação de abertura do CIC Talks, o podcast do Católica Porto Investment Club: uma onda sonora em dourado abre o emblema circular com o microfone.",
+  "Intro animation for CIC Talks, the Católica Porto Investment Club podcast: a gold sound wave opens up into the round badge with the microphone."),
+ ("Fecho dos episódios do CIC Talks: o emblema volta a aparecer e desfaz-se numa onda sonora, a fazer par com a abertura.",
+  "Outro for CIC Talks episodes: the badge comes back and dissolves into a sound wave, mirroring the intro."),
+ ("Abertura em formato vertical da série de educação financeira «Make It Make Cents»: uma moeda dourada roda e apresenta o episódio 2, «What is dividend yield?».",
+  "Vertical intro for «Make It Make Cents», a financial education series: a spinning gold coin introduces episode 2, «What is dividend yield?»."),
  ("Doze capas para os destaques do Instagram do CIC, com ícones dourados para eventos, recrutamento, podcast, workshops, departamentos e cada época do clube.",
   "Twelve covers for CIC's Instagram highlights, with gold icons for events, recruitment, podcast, workshops, departments and each club season."),
  ("Publicação de última chamada para um curso online, com as datas, o formato e o certificado destacados numa barra própria.",
@@ -174,7 +180,7 @@ for a, b in sorted(T, key=lambda x: -len(x[0])):   # frases longas primeiro, par
 CURTAS = [("Portefólio", "Portfolio"), ("Experiência", "Experience"), ("Contacto", "Contact"), ("Designer gráfico", "Graphic designer"),
           ("Desporto", "Sport"), ("Formação", "Education"), ("Ferramentas", "Tools"), ("Futebol", "Football"), ("Institucional", "Institutional"),
           ("Sobre mim", "About me"), ("Golo", "Goal"), ("Futebol · Branding", "Football · Branding"), ("Futebol · Vídeo", "Football · Video"),
-          ("CIC · Vídeo", "CIC · Video")]
+          ("CIC · Vídeo", "CIC · Video"), ("Vídeos", "Videos")]
 for a, b in sorted(CURTAS, key=lambda x: -len(x[0])):
     en, n = re.subn(r'(>\s*)' + re.escape(a) + r'(\s*<)', lambda m: m.group(1) + b + m.group(2), en)
     en, n2 = re.subn(r'(="|: )' + re.escape(a) + r'"', lambda m: m.group(1) + b + '"', en)
