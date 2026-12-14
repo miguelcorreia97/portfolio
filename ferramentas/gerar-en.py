@@ -93,6 +93,8 @@ T = [
  ("Ver projeto: Proposta de identidade visual do Salgueiros", "View project: Salgueiros visual identity proposal"),
  ("Ver projeto: Identidade visual do CIC", "View project: CIC visual identity"),
  ("Ver vídeo: ", "Watch video: "),
+ ("CIC Talks · Introdução", "CIC Talks · Intro"), ("CIC Talks · Encerramento", "CIC Talks · Outro"),
+ ("Make It Make Cents · Introdução", "Make It Make Cents · Intro"), ("CIC · Introdução", "CIC · Intro"),
  ("Vídeo de abertura com o emblema do Salgueiros", "Intro video with the Salgueiros crest"),
  ("Vídeo de abertura do podcast CIC Talks", "Intro video for the CIC Talks podcast"),
  ("Vídeo de fecho do podcast CIC Talks", "Outro video for the CIC Talks podcast"),
