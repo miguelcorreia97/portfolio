@@ -67,7 +67,6 @@ T = [
  ("Proposta de identidade visual", "Visual identity proposal"),
  ("Um sistema visual para as redes sociais do clube, do manual de marca às publicações de cada jornada.",
   "A visual system for the club's social media, from the brand manual to every matchday post."),
- ("Publicações para o Instagram", "Instagram posts"),
  ("Marketing · 2026–presente", "Marketing · 2026–present"),
  ("Manual de identidade, capas de destaques e vídeos de abertura e fecho para o clube de investimento da Católica Porto.",
   "Brand manual, highlight covers, and intro and outro videos for Católica Porto's investment club."),
@@ -93,6 +92,7 @@ T = [
  ("Ver projeto: Proposta de identidade visual do Salgueiros", "View project: Salgueiros visual identity proposal"),
  ("Ver projeto: Identidade visual do CIC", "View project: CIC visual identity"),
  ("Ver vídeo: ", "Watch video: "),
+ ('aria-label="Pastas do projeto"', 'aria-label="Project folders"'),
  ("CIC Talks · Introdução", "CIC Talks · Intro"), ("CIC Talks · Encerramento", "CIC Talks · Outro"),
  ("Make It Make Cents · Introdução", "Make It Make Cents · Intro"), ("CIC · Introdução", "CIC · Intro"),
  ("Vídeo de abertura com o emblema do Salgueiros", "Intro video with the Salgueiros crest"),
@@ -182,7 +182,8 @@ for a, b in sorted(T, key=lambda x: -len(x[0])):   # frases longas primeiro, par
 CURTAS = [("Portefólio", "Portfolio"), ("Experiência", "Experience"), ("Contacto", "Contact"), ("Designer gráfico", "Graphic designer"),
           ("Desporto", "Sport"), ("Formação", "Education"), ("Ferramentas", "Tools"), ("Futebol", "Football"), ("Institucional", "Institutional"),
           ("Sobre mim", "About me"), ("Golo", "Goal"), ("Futebol · Branding", "Football · Branding"), ("Futebol · Vídeo", "Football · Video"),
-          ("CIC · Vídeo", "CIC · Video"), ("Vídeos", "Videos")]
+          ("CIC · Vídeo", "CIC · Video"), ("Vídeos", "Videos"), ("Vídeo", "Video"),
+          ("Identidade", "Identity"), ("Publicações de jogo", "Matchday posts"), ("Identidade e Instagram", "Identity and Instagram")]
 for a, b in sorted(CURTAS, key=lambda x: -len(x[0])):
     en, n = re.subn(r'(>\s*)' + re.escape(a) + r'(\s*<)', lambda m: m.group(1) + b + m.group(2), en)
     en, n2 = re.subn(r'(="|: )' + re.escape(a) + r'"', lambda m: m.group(1) + b + '"', en)

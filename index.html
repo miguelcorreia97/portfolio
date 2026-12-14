@@ -601,6 +601,27 @@
     .bloco-fila { grid-auto-columns: 44%; gap: 10px; }
   }
 
+  /* ===== Pastas dentro de cada projeto ===== */
+  .pastas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+  .pasta-botao {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 14px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: var(--suave);
+    font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .3s, color .3s, border-color .3s, box-shadow .3s;
+  }
+  .pasta-botao svg { width: 22px; height: 22px; color: rgba(255,255,255,.4); transition: color .3s; }
+  .pasta-botao:hover { color: var(--branco); border-color: rgba(127,58,237,.7); }
+  .pasta-botao[aria-selected="true"] { color: var(--branco); background: rgba(127,58,237,.22); border-color: var(--roxo); box-shadow: 0 0 22px rgba(127,58,237,.35); }
+  .pasta-botao[aria-selected="true"] svg { color: var(--roxo); }
+  .pasta-botao:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+  .pasta-n { min-width: 26px; padding: 2px 8px; border-radius: 999px; font-size: 12px; text-align: center; color: var(--lima); border: 1px solid rgba(198,255,52,.45); background: rgba(0,0,0,.4); }
+  .pasta-botao.escondida, .pasta[hidden] { display: none; }
+  .pasta .bloco-fila { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; gap: 16px; overflow: visible; padding: 0; margin: 0; }
+  .pasta .bloco-destaque.unico { grid-template-columns: minmax(0, 880px); }
+  @media (max-width: 600px) {
+    .pasta-botao { font-size: 14px; padding: 8px 12px; }
+    .pasta .bloco-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+
   /* Quem pediu menos movimento no sistema não vê animações */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -735,7 +756,13 @@
             </div>
             <p>Um sistema visual para as redes sociais do clube, do manual de marca às publicações de cada jornada.</p>
           </header>
-          <div class="bloco-destaque">
+          <div class="pastas" role="tablist" aria-label="Pastas do projeto">
+            <button type="button" class="pasta-botao" role="tab" id="pasta-salgueiros-1-botao" aria-controls="pasta-salgueiros-1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="currentColor"/></svg><span class="pasta-nome">Identidade</span><span class="pasta-n">8</span></button>
+            <button type="button" class="pasta-botao" role="tab" id="pasta-salgueiros-2-botao" aria-controls="pasta-salgueiros-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="currentColor"/></svg><span class="pasta-nome">Publicações de jogo</span><span class="pasta-n">7</span></button>
+            <button type="button" class="pasta-botao" role="tab" id="pasta-salgueiros-3-botao" aria-controls="pasta-salgueiros-3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="currentColor"/></svg><span class="pasta-nome">Vídeo</span><span class="pasta-n">1</span></button>
+          </div>
+          <div class="pasta" role="tabpanel" id="pasta-salgueiros-1" aria-labelledby="pasta-salgueiros-1-botao">
+            <div class="bloco-destaque unico">
             <figure class="peca larga galeria futebol" tabindex="0" role="button" aria-label="Ver projeto: Proposta de identidade visual do Salgueiros"
             data-tema="futebol branding"
             data-titulo="Identidade visual do Salgueiros"
@@ -743,16 +770,10 @@
             data-galeria="images/salgueiros/identidade-01.jpg,images/salgueiros/identidade-02.jpg,images/salgueiros/identidade-03.jpg,images/salgueiros/identidade-04.jpg,images/salgueiros/identidade-05.jpg,images/salgueiros/identidade-06.jpg,images/salgueiros/identidade-07.jpg,images/salgueiros/identidade-08.jpg">
             <img src="images/salgueiros/identidade-01.jpg" alt="Capa da proposta de identidade visual do Salgueiros SC" loading="lazy" width="1920" height="1200"><figcaption>Futebol · Branding</figcaption><span class="contagem" aria-hidden="true">8 imagens</span><span class="ver" aria-hidden="true">+</span>
           </figure>
-            <figure class="peca video futebol" tabindex="0" role="button" aria-label="Ver vídeo: Intro Salgueiros"
-            data-tema="futebol"
-            data-titulo="Intro Salgueiros"
-            data-descricao="Animação de abertura com o emblema do Sport Comércio e Salgueiros, que ganha forma em néon vermelho até revelar o lema «Na Alma do Nosso Povo»."
-            data-video="videos/salgueiros.mp4">
-            <video src="videos/salgueiros.mp4" poster="videos/salgueiros.jpg" muted loop playsinline preload="none" aria-label="Vídeo de abertura com o emblema do Salgueiros"></video><figcaption>Futebol · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-          </figure>
+            </div>
           </div>
-          <p class="bloco-rotulo">Publicações para o Instagram</p>
-          <div class="bloco-fila">
+          <div class="pasta" role="tabpanel" id="pasta-salgueiros-2" aria-labelledby="pasta-salgueiros-2-botao" hidden>
+            <div class="bloco-fila">
             <figure class="peca futebol" tabindex="0" role="button" aria-label="Ampliar: Dia de jogo"
             data-tema="futebol"
             data-titulo="Dia de jogo"
@@ -795,6 +816,18 @@
             data-descricao="Peça só com fundo gráfico, para comunicados em que não há fotografia: emblema, título e a hashtag do clube.">
             <img src="images/salgueiros/comunicado.jpg" alt="Capa de comunicado oficial do Salgueiros" loading="lazy" width="1080" height="1350"><figcaption>Futebol</figcaption><span class="ver" aria-hidden="true">+</span>
           </figure>
+            </div>
+          </div>
+          <div class="pasta" role="tabpanel" id="pasta-salgueiros-3" aria-labelledby="pasta-salgueiros-3-botao" hidden>
+            <div class="bloco-destaque unico">
+            <figure class="peca video futebol" tabindex="0" role="button" aria-label="Ver vídeo: Intro Salgueiros"
+            data-tema="futebol"
+            data-titulo="Intro Salgueiros"
+            data-descricao="Animação de abertura com o emblema do Sport Comércio e Salgueiros, que ganha forma em néon vermelho até revelar o lema «Na Alma do Nosso Povo»."
+            data-video="videos/salgueiros.mp4">
+            <video src="videos/salgueiros.mp4" poster="videos/salgueiros.jpg" muted loop playsinline preload="none" aria-label="Vídeo de abertura com o emblema do Salgueiros"></video><figcaption>Futebol · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </figure>
+            </div>
           </div>
         </article>
         <article class="projeto-bloco" data-temas="institucional branding">
@@ -805,7 +838,12 @@
             </div>
             <p>Manual de identidade, capas de destaques e vídeos de abertura e fecho para o clube de investimento da Católica Porto.</p>
           </header>
-          <div class="bloco-destaque">
+          <div class="pastas" role="tablist" aria-label="Pastas do projeto">
+            <button type="button" class="pasta-botao" role="tab" id="pasta-cic-1-botao" aria-controls="pasta-cic-1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="currentColor"/></svg><span class="pasta-nome">Identidade e Instagram</span><span class="pasta-n">7</span></button>
+            <button type="button" class="pasta-botao" role="tab" id="pasta-cic-2-botao" aria-controls="pasta-cic-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="currentColor"/></svg><span class="pasta-nome">Vídeos</span><span class="pasta-n">4</span></button>
+          </div>
+          <div class="pasta" role="tabpanel" id="pasta-cic-1" aria-labelledby="pasta-cic-1-botao">
+            <div class="bloco-destaque">
             <figure class="peca larga galeria" tabindex="0" role="button" aria-label="Ver projeto: Identidade visual do CIC"
             data-tema="institucional branding"
             data-titulo="Identidade visual do CIC"
@@ -819,9 +857,10 @@
             data-descricao="Doze capas para os destaques do Instagram do CIC, com ícones dourados para eventos, recrutamento, podcast, workshops, departamentos e cada época do clube.">
             <img src="images/cic/destaques-instagram.jpg" alt="Capas dos destaques do Instagram do CIC" loading="lazy" width="1920" height="1357"><figcaption>CIC · Instagram</figcaption><span class="ver" aria-hidden="true">+</span>
           </figure>
+            </div>
           </div>
-          <p class="bloco-rotulo">Vídeos</p>
-          <div class="bloco-destaque">
+          <div class="pasta" role="tabpanel" id="pasta-cic-2" aria-labelledby="pasta-cic-2-botao" hidden>
+            <div class="bloco-destaque">
             <figure class="peca video" tabindex="0" role="button" aria-label="Ver vídeo: CIC Talks · Introdução"
             data-tema="institucional"
             data-titulo="CIC Talks · Introdução"
@@ -851,6 +890,7 @@
             data-video="videos/cic-make-it-make-cents.mp4">
             <img class="fundo-desfocado" src="videos/cic-make-it-make-cents.jpg" alt="" aria-hidden="true" loading="lazy"><video src="videos/cic-make-it-make-cents.mp4" poster="videos/cic-make-it-make-cents.jpg" muted loop playsinline preload="none" aria-label="Vídeo vertical de abertura da série Make It Make Cents"></video><figcaption>CIC · Vídeo</figcaption><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </figure>
+            </div>
           </div>
         </article>
         <article class="projeto-bloco" data-temas="institucional">
@@ -1005,6 +1045,8 @@
 
   function preencher(i) {
     const peca = pecas[i];
+    const painel = peca.closest('.pasta');
+    if (painel && painel.hidden) abrirPasta(document.getElementById(painel.id + '-botao'));
     const img = peca.querySelector('img');
     const ehVideo = !!peca.dataset.video;
     caixa.querySelector('.ampliar-caixa').classList.toggle('com-video', (ehVideo && !peca.dataset.proporcao) || peca.classList.contains('larga'));
@@ -1122,6 +1164,43 @@
     }
   });
 
+  // ===== Pastas dentro de cada projeto =====
+  function abrirPasta(botao, focar) {
+    const barra = botao.closest('.pastas');
+    barra.querySelectorAll('.pasta-botao').forEach(b => {
+      const sel = b === botao;
+      b.setAttribute('aria-selected', sel); b.tabIndex = sel ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !sel;
+    });
+    if (focar) botao.focus();
+    const painel = document.getElementById(botao.getAttribute('aria-controls'));
+    if (!semMovimento) painel.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    painel.querySelectorAll('.revelar').forEach(el => el.classList.add('visivel'));
+  }
+  document.querySelectorAll('.pastas').forEach(barra => {
+    const botoes = () => [...barra.querySelectorAll('.pasta-botao:not(.escondida)')];
+    barra.addEventListener('click', e => { const b = e.target.closest('.pasta-botao'); if (b) abrirPasta(b); });
+    barra.addEventListener('keydown', e => {
+      const lista = botoes(), i = lista.indexOf(document.activeElement);
+      if (i < 0) return;
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % lista.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + lista.length) % lista.length;
+      if (e.key === 'Home') j = 0;
+      if (e.key === 'End') j = lista.length - 1;
+      if (j !== null) { e.preventDefault(); abrirPasta(lista[j], true); }
+    });
+  });
+  // Depois de filtrar: esconde pastas vazias e abre a primeira que tenha trabalhos
+  function atualizarPastas() {
+    document.querySelectorAll('.pastas').forEach(barra => {
+      const lista = [...barra.querySelectorAll('.pasta-botao')];
+      lista.forEach(b => b.classList.toggle('escondida', !document.getElementById(b.getAttribute('aria-controls')).querySelector('.peca:not(.escondida)')));
+      const aberta = lista.find(b => b.getAttribute('aria-selected') === 'true');
+      if (aberta && aberta.classList.contains('escondida')) { const prim = lista.find(b => !b.classList.contains('escondida')); if (prim) abrirPasta(prim); }
+    });
+  }
+
   // ===== Filtros por tema =====
   const botoesFiltro = [...document.querySelectorAll('.filtro')];
   const marcador = document.querySelector('.filtro-marcador');
@@ -1142,6 +1221,7 @@
       });
       bl.classList.toggle('escondida', !algum);
     });
+    atualizarPastas();
   }
   function filtrar(tema) {
     const vaiMostrar = p => tema === 'todos' || p.dataset.tema.split(' ').includes(tema);
